@@ -3,8 +3,8 @@ publiccodeYmlVersion: "0"
 
 name: Mimi
 url: "https://github.com/tritondm/mimi"
-softwareVersion: "0.1.0"
-releaseDate: "2026-11-27"
+softwareVersion: "0.1.1"
+releaseDate: "2026-12-06"
 platforms:
   - web
   - linux
