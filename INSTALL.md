@@ -32,6 +32,103 @@ Internet ──https──▶ Host (LXD)
 Stand der eingesetzten Versionen (November 2026): Ubuntu 26.04.1 LTS, LibreOffice 26.8.3
 (Pakete von The Document Foundation unter `/opt/libreoffice26.8`), OpenJDK 25 (headless), veraPDF 1.30.
 
+## Mit Docker
+
+Der einfachste Weg, Mimi zu installieren, auch unter Windows. Das Image enthält alles, was Mimi
+braucht: das Programm, LibreOffice 26.8 von The Document Foundation, veraPDF und dieselben
+Schriften wie bei der Server-Installation unten. Die Ergebnisse sind daher dieselben.
+
+**Voraussetzungen**
+
+- **Linux:** Docker Engine mit dem Compose-Plugin (`docker compose version` muss funktionieren).
+- **Windows:** Docker Desktop mit WSL 2. Für größere Organisationen ist Docker Desktop
+  kostenpflichtig, die Lizenzbedingungen stehen bei Docker. Alternativ läuft Docker Engine
+  direkt in einer WSL-2-Distribution oder in einer Linux-VM.
+- **Prozessor:** x86-64 (übliche PCs und Server). Auf Macs mit Apple-Chip läuft das Image nur
+  emuliert und deutlich langsamer.
+- Etwa 2 GB Platz für das Image, 2 GB Arbeitsspeicher, dazu Platz für die Berichte.
+
+**Installieren**
+
+1. [`docker-compose.yml`](docker-compose.yml) in einen leeren Ordner legen (oder das Repository
+   klonen) und in diesem Ordner ein Terminal öffnen.
+2. Ersten Admin anlegen. Das Passwort (mindestens 12 Zeichen) wird verdeckt abgefragt:
+
+   ```bash
+   docker compose run --rm mimi mimi benutzer-anlegen chef --admin
+   ```
+
+   Ohne Admin startet Mimi nicht. Weitere Benutzer legt der Admin im Browser unter `/admin` an.
+3. Starten:
+
+   ```bash
+   docker compose up -d
+   ```
+
+4. Im Browser <http://localhost:8080> öffnen und anmelden.
+
+Das Image wird von `ghcr.io/tritondm/mimi` geladen. Wer es selbst bauen will, nimmt im
+geklonten Repository `docker compose up -d --build`. Das Bauen lädt LibreOffice und veraPDF
+in fest eingestellten Versionen und prüft deren Prüfsummen (siehe `Dockerfile`).
+
+**Im Netz erreichbar machen**
+
+Die Vorlage gibt Mimi nur auf dem eigenen Rechner frei (`127.0.0.1:8080`). Für andere Rechner:
+
+- In `docker-compose.yml` bei `ports` `"8080:8080"` eintragen.
+- Unbedingt einen Reverse-Proxy mit HTTPS davor setzen, sonst gehen Passwörter unverschlüsselt
+  durchs Netz. Eine nginx-Vorlage liegt unter `deploy/nginx-mimi.conf`, wichtig sind
+  `client_max_body_size 300m` und `proxy_read_timeout 300s`.
+- Mit HTTPS in `docker-compose.yml` `COOKIE_SECURE: "1"` setzen.
+
+**Einstellungen**
+
+Die Umgebungsvariablen aus der [README](README.de.md#einstellungen-umgebungsvariablen) stehen
+unter `environment` in `docker-compose.yml`. Pfade (`DATA_DIR`, `USERS_FILE`, `SOFFICE`,
+`VERAPDF`) sind im Image schon richtig gesetzt und sollten nicht geändert werden.
+
+**Daten**
+
+Benutzerdatei, Audit-Log und Berichte liegen im Docker-Volume `mimi-data`
+(im Container `/var/lib/mimi`). Sichern:
+
+```bash
+docker compose stop
+docker compose run --rm --user root -v "$PWD:/backup" mimi \
+    tar czf /backup/mimi-sicherung.tar.gz -C /var/lib/mimi .
+docker compose start
+```
+
+**Eigene Schriften** (z. B. die Schriften der Hausvorlage, siehe [Schriften](#schriften)):
+einen Ordner `schriften/` neben `docker-compose.yml` anlegen, die Dateien hineinlegen und unter
+`volumes` ergänzen:
+
+```yaml
+      - ./schriften:/usr/local/share/fonts/mimi:ro
+```
+
+Danach `docker compose up -d`.
+
+**Betrieb**
+
+```bash
+docker compose logs -f mimi                     # Protokoll
+docker compose pull && docker compose up -d     # auf eine neue Version aktualisieren
+docker compose run --rm mimi mimi benutzer-liste
+docker compose run --rm mimi mimi passwort-ändern chef
+```
+
+Die Befehle der Kommandozeile (siehe [README](README.de.md#benutzer-und-anmeldung)) funktionieren
+alle so mit `docker compose run --rm mimi mimi …`.
+
+**Neue Version veröffentlichen** (für die Entwickler): Ein Tag `v1.2.3` pushen. Die GitHub
+Action [`docker.yml`](.github/workflows/docker.yml) baut das Image und legt es unter
+`ghcr.io/tritondm/mimi` mit den Tags `1.2.3`, `1.2` und `latest` ab. Beim allerersten Mal ist
+das Paket auf GitHub privat. Unter *Packages → mimi → Package settings* auf **Public** stellen,
+sonst kann es niemand laden. Neue Versionen von LibreOffice oder veraPDF trägt man im
+`Dockerfile` ein (Version und Prüfsumme). Danach den Regressionstest wie unter
+[Betrieb](#betrieb) beschrieben laufen lassen.
+
 ## Neuen Server einrichten
 
 Alle Befehle als `root` auf dem Host.

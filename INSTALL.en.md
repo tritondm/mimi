@@ -32,6 +32,102 @@ Internet ──https──▶ Host (LXD)
 Versions in use (November 2026): Ubuntu 26.04.1 LTS, LibreOffice 26.8.3
 (packages from The Document Foundation under `/opt/libreoffice26.8`), OpenJDK 25 (headless), veraPDF 1.30.
 
+## With Docker
+
+The easiest way to install Mimi, on Windows too. The image contains everything Mimi needs: the
+program, LibreOffice 26.8 from The Document Foundation, veraPDF and the same fonts as the
+server setup below. The results are therefore the same.
+
+**Requirements**
+
+- **Linux:** Docker Engine with the Compose plugin (`docker compose version` must work).
+- **Windows:** Docker Desktop with WSL 2. Docker Desktop requires a paid subscription for larger
+  organisations, see Docker's licence terms. Alternatively, run Docker Engine directly inside a
+  WSL 2 distribution or a Linux VM.
+- **CPU:** x86-64 (common PCs and servers). On Macs with Apple silicon the image only runs
+  emulated and much slower.
+- About 2 GB of disk for the image, 2 GB of RAM, plus space for the reports.
+
+**Install**
+
+1. Put [`docker-compose.yml`](docker-compose.yml) into an empty folder (or clone the repository)
+   and open a terminal in that folder.
+2. Create the first admin. The password (at least 12 characters) is prompted without echo:
+
+   ```bash
+   docker compose run --rm mimi mimi benutzer-anlegen chef --admin
+   ```
+
+   Mimi does not start without an admin. The admin creates further users in the browser at `/admin`.
+3. Start:
+
+   ```bash
+   docker compose up -d
+   ```
+
+4. Open <http://localhost:8080> in the browser and log in.
+
+The image is pulled from `ghcr.io/tritondm/mimi`. To build it yourself, run
+`docker compose up -d --build` in the cloned repository. The build downloads LibreOffice and
+veraPDF in pinned versions and verifies their checksums (see `Dockerfile`).
+
+**Making it reachable on the network**
+
+The template only exposes Mimi on the local machine (`127.0.0.1:8080`). For other machines:
+
+- Set `"8080:8080"` under `ports` in `docker-compose.yml`.
+- Always put a reverse proxy with HTTPS in front, otherwise passwords travel unencrypted.
+  An nginx template is in `deploy/nginx-mimi.conf`; `client_max_body_size 300m` and
+  `proxy_read_timeout 300s` matter.
+- With HTTPS, set `COOKIE_SECURE: "1"` in `docker-compose.yml`.
+
+**Settings**
+
+The environment variables from the [README](README.md#settings-environment-variables) go under
+`environment` in `docker-compose.yml`. The paths (`DATA_DIR`, `USERS_FILE`, `SOFFICE`,
+`VERAPDF`) are already set correctly in the image and should not be changed.
+
+**Data**
+
+The user file, audit log and reports live in the Docker volume `mimi-data`
+(`/var/lib/mimi` inside the container). Backup:
+
+```bash
+docker compose stop
+docker compose run --rm --user root -v "$PWD:/backup" mimi \
+    tar czf /backup/mimi-backup.tar.gz -C /var/lib/mimi .
+docker compose start
+```
+
+**Your own fonts** (e.g. the fonts of your house template, see [Fonts](#fonts)): create a folder
+`fonts/` next to `docker-compose.yml`, put the files in it and add under `volumes`:
+
+```yaml
+      - ./fonts:/usr/local/share/fonts/mimi:ro
+```
+
+Then run `docker compose up -d`.
+
+**Operation**
+
+```bash
+docker compose logs -f mimi                     # log
+docker compose pull && docker compose up -d     # update to a new version
+docker compose run --rm mimi mimi benutzer-liste
+docker compose run --rm mimi mimi passwort-ändern chef
+```
+
+All command-line commands (see the [README](README.md#users-and-login)) work the same way with
+`docker compose run --rm mimi mimi …`.
+
+**Publishing a new version** (for developers): push a tag `v1.2.3`. The GitHub Action
+[`docker.yml`](.github/workflows/docker.yml) builds the image and publishes it as
+`ghcr.io/tritondm/mimi` with the tags `1.2.3`, `1.2` and `latest`. The very first time, the
+package on GitHub is private. Set it to **Public** under *Packages → mimi → Package settings*,
+otherwise nobody can pull it. New versions of LibreOffice or veraPDF are set in the
+`Dockerfile` (version and checksum). Afterwards run the regression test as described under
+[Operation](#operation).
+
 ## Setting up a new server
 
 All commands as `root` on the host.
