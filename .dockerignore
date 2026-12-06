@@ -1,0 +1,11 @@
+# Nur Cargo.toml, Cargo.lock, src/, static/ und deploy/ werden gebraucht.
+# Laufzeitdaten (Berichte, Passwort-Hashes) dürfen nie ins Image.
+target/
+data/
+users.txt
+users.tmp
+tools/
+deploy/local/
+.git/
+docs/
+*.pdf

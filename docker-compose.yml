@@ -1,0 +1,26 @@
+# Mimi mit Docker, ausführlich in INSTALL.md („Mit Docker“).
+#
+# 1. Ersten Admin anlegen (Passwort mind. 12 Zeichen, wird verdeckt abgefragt):
+#      docker compose run --rm mimi mimi benutzer-anlegen chef --admin
+# 2. Starten:
+#      docker compose up -d
+# 3. Im Browser öffnen: http://localhost:8080
+
+services:
+  mimi:
+    image: ghcr.io/tritondm/mimi:latest
+    build: .
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8080:8080"   # nur dieser Rechner; fürs Netz: "8080:8080" plus HTTPS davor
+    environment:
+      JOB_TTL_DAYS: "30"
+      DEFAULT_LANG: "de"
+      # hinter einem Reverse-Proxy mit HTTPS:
+      # COOKIE_SECURE: "1"
+    volumes:
+      - mimi-data:/var/lib/mimi
+    mem_limit: 4g
+
+volumes:
+  mimi-data:

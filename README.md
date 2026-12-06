@@ -10,12 +10,26 @@ accessible PDF (PDF/UA) → download the PDF, the corrected DOCX and an ODT.
 - **User guide:** [INSTRUCTION.en.md](INSTRUCTION.en.md) (also as [PDF](INSTRUCTION.en.pdf))
 - **Matterhorn Protocol (PDF/UA-1), what Mimi covers:** [MATTERHORN.en.md](MATTERHORN.en.md) (also as [PDF](MATTERHORN.en.pdf))
 - **How it works:** [FUNCTION.en.md](FUNCTION.en.md) (workflow, preparation for LibreOffice, field test)
-- **Server installation, fonts, operation:** [INSTALL.en.md](INSTALL.en.md)
+- **Installation (Docker or server), fonts, operation:** [INSTALL.en.md](INSTALL.en.md)
 
 The user interface is in German by default and can be switched to English with the **English** button in the top bar
 (stored in the browser). Operators can change the default with `DEFAULT_LANG`.
 
 ## Getting started
+
+**With Docker** (recommended, also on Windows). The image contains LibreOffice, veraPDF and the
+fonts. With [`docker-compose.yml`](docker-compose.yml) in the current folder:
+
+```bash
+docker compose run --rm mimi mimi benutzer-anlegen chef --admin   # once: create the first admin
+docker compose up -d
+```
+
+Then open <http://localhost:8080> in the browser and log in. Details, network, backup and
+updates: [INSTALL.en.md](INSTALL.en.md#with-docker).
+
+**Without Docker** (development; install LibreOffice and veraPDF yourself, see
+[INSTALL.en.md](INSTALL.en.md#development-machine)):
 
 ```bash
 cargo build --release

@@ -10,9 +10,23 @@ PDF (PDF/UA) erzeugen und prüfen → PDF, korrigierte DOCX und ODT herunterlade
 - **Anleitung für Benutzer:** [INSTRUCTION.md](INSTRUCTION.md) (auch als [PDF](INSTRUCTION_de.pdf))
 - **Matterhorn-Protokoll (PDF/UA-1), was Mimi abdeckt:** [MATTERHORN.md](MATTERHORN.md) (auch als [PDF](MATTERHORN_de.pdf))
 - **Wie es funktioniert:** [FUNCTION.md](FUNCTION.md) (Ablauf, Vorbereitung für LibreOffice, Praxistest)
-- **Installation am Server, Schriften, Betrieb:** [INSTALL.md](INSTALL.md)
+- **Installation (Docker oder Server), Schriften, Betrieb:** [INSTALL.md](INSTALL.md)
 
 ## Starten
+
+**Mit Docker** (empfohlen, auch unter Windows). Das Image enthält LibreOffice, veraPDF und die
+Schriften. Mit [`docker-compose.yml`](docker-compose.yml) im aktuellen Ordner:
+
+```bash
+docker compose run --rm mimi mimi benutzer-anlegen chef --admin   # einmalig: ersten Admin anlegen
+docker compose up -d
+```
+
+Dann im Browser öffnen: <http://localhost:8080> und anmelden. Details, Netzwerk, Sicherung und
+Aktualisierung: [INSTALL.md](INSTALL.md#mit-docker).
+
+**Ohne Docker** (Entwicklung; LibreOffice und veraPDF selbst installieren, siehe
+[INSTALL.md](INSTALL.md#entwicklungsrechner)):
 
 ```bash
 cargo build --release
