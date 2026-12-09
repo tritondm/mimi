@@ -250,4 +250,4 @@ Without `MIMI_TEST_IN` a small built-in sample document is used.
   (see above). If differences remain, it is usually due to missing fonts (see
   [INSTALL.en.md](INSTALL.en.md#fonts)). Fixed row heights cut off multi-line cells and are
   therefore not a solution.
-- Further limitations of the prototype: see [README.md](README.md#known-limitations-of-the-prototype).
+- Further limitations: see [README.md](README.md#known-limitations).

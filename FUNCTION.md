@@ -250,4 +250,4 @@ Ohne `MIMI_TEST_IN` wird ein kleines eingebautes Beispieldokument verwendet.
   (siehe oben). Bleiben Abweichungen, liegt das meist an fehlenden Schriften (siehe
   [INSTALL.md](INSTALL.md#schriften)). Feste Zeilenhöhen schneiden mehrzeilige Zellen ab und
   sind deshalb keine Lösung.
-- Weitere Grenzen des Prototyps: siehe [README.de.md](README.de.md#bekannte-grenzen-des-prototyps).
+- Weitere Grenzen: siehe [README.de.md](README.de.md#bekannte-grenzen).
