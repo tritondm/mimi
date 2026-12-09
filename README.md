@@ -1,4 +1,4 @@
-# Mimi – making Word reports accessible (prototype)
+# Mimi – making Word reports accessible
 
 **English** · [Deutsch](README.de.md)
 
@@ -161,7 +161,7 @@ java -jar verapdf-izpack-installer-*.jar
 Mimi then finds veraPDF automatically (or set the path with `VERAPDF=...`).
 On the server: see [INSTALL.en.md](INSTALL.en.md#4-verapdf).
 
-## Known limitations of the prototype
+## Known limitations
 
 - No built-in HTTPS – for network use put a reverse proxy (nginx/Caddy) in front.
 - The lockout after failed attempts is per user name; an attacker could temporarily lock

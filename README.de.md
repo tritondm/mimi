@@ -1,4 +1,4 @@
-# Mimi – Word-Berichte barrierefrei machen (Prototyp)
+# Mimi – Word-Berichte barrierefrei machen
 
 [English](README.md) · **Deutsch**
 
@@ -159,7 +159,7 @@ java -jar verapdf-izpack-installer-*.jar
 Mimi findet veraPDF dann automatisch (oder Pfad über `VERAPDF=...` angeben).
 Am Server: siehe [INSTALL.md](INSTALL.md#4-verapdf).
 
-## Bekannte Grenzen des Prototyps
+## Bekannte Grenzen
 
 - Kein HTTPS eingebaut – für den Netzbetrieb einen Reverse-Proxy (nginx/Caddy) vorschalten.
 - Die Sperre nach Fehlversuchen gilt pro Benutzername; ein Angreifer könnte so einen Benutzer
