@@ -143,11 +143,13 @@ After export the tool checks the PDF:
 1. **Basic check** (always): tagged, language, title + title display, PDF/UA identifier,
    remapped standard tags, alt texts, headings and level jumps, nesting,
    table headers, embedded fonts, link descriptions, untagged links.
-2. **veraPDF** (optional, recommended): complete automated check against PDF/UA-1
+2. **veraPDF** (optional, recommended): check of all machine-checkable rules of PDF/UA-1
    (Matterhorn Protocol – the same basis as PAC).
 
 The final test with **PAC** remains with the staff member (PAC is Windows-only and has no
-command line). After Mimi it should only be a formality.
+command line). After Mimi, machine-detectable errors should hardly occur. What only a person can
+judge (reading order, meaningful alt texts, information conveyed only by colour) still needs to be
+checked, see [MATTERHORN.en.md](MATTERHORN.en.md).
 
 ## Installing veraPDF (once, recommended)
 
@@ -188,3 +190,7 @@ The EUPL is equally valid in all official languages of the EU; the English versi
 <https://interoperable-europe.ec.europa.eu/collection/eupl/eupl-text-eupl-12>.
 
 The libraries used and their licences are listed in `THIRD-PARTY-LICENSES.md`.
+
+Mimi helps to create accessible PDFs but does not replace an expert review. Whether a document
+meets the legal requirements is the responsibility of whoever publishes it. No warranty, see
+EUPL Articles 7 and 8.

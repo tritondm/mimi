@@ -121,16 +121,16 @@ DOCX bleibt unverändert):
   Tabellenzeilen in LibreOffice höher.
 - Links auf lokale Dateien (`C:\Users\…`, `file://`) werden zu Text.
 - Bilder und Formen in Kopf-/Fußzeilen werden dekorativ (Artefakt statt Abbildung).
-
-Bilder werden in voller Auflösung mit JPEG-Qualität 95 eingebettet. Wahlweise geht das auch
-verlustfrei, per Häkchen vor dem Export: bessere Qualität und keine Säume bei transparentem
-Hintergrund, aber deutlich größere Datei.
 - Die Vorlage „Beschriftung“ (Word: `caption`) bekommt einen eigenen Namen. LibreOffice taggt
   Beschriftungen sonst als frei stehende `Caption`, was PAC bemängelt; so werden
   sie normale Absätze. Aussehen und Nummerierung bleiben gleich.
 - Literaturverzeichnisse (Word `BIBLIOGRAPHY`, Citavi, Zotero, EndNote) werden zu normalem Text.
   LibreOffice macht daraus sonst ein geschütztes Verzeichnis mit anderer Formatierung, getaggt
   als Inhaltsverzeichnis (`TOC`).
+
+Bilder werden in voller Auflösung mit JPEG-Qualität 95 eingebettet. Wahlweise geht das auch
+verlustfrei, per Häkchen vor dem Export: bessere Qualität und keine Säume bei transparentem
+Hintergrund, aber deutlich größere Datei.
 
 Nach dem Export richtet Mimi den Strukturbaum des PDFs: Inhalte von Word-Rahmen und
 Textfeldern (Titelblock, Impressum), die LibreOffice in einen Absatz hängt, werden dort
@@ -141,11 +141,13 @@ Nach dem Export prüft das Tool das PDF:
 1. **Basisprüfung** (immer): getaggt, Sprache, Titel + Anzeige des Titels, PDF/UA-Kennung,
    umgeleitete Standard-Tags, Alternativtexte, Überschriften und Ebenensprünge, Verschachtelung,
    Tabellenköpfe, eingebettete Schriften, Linkbeschreibungen, ungetaggte Links.
-2. **veraPDF** (optional, empfohlen): vollständige maschinelle Prüfung nach PDF/UA-1
+2. **veraPDF** (optional, empfohlen): Prüfung aller maschinell prüfbaren Regeln von PDF/UA-1
    (Matterhorn-Protokoll – dieselbe Grundlage wie PAC).
 
 Der abschließende Test mit **PAC** bleibt beim Mitarbeiter (PAC gibt es nur für Windows und
-ohne Kommandozeile). Er sollte danach nur noch eine Formsache sein.
+ohne Kommandozeile). Maschinell erkennbare Fehler sollten danach kaum noch auftauchen. Was nur ein
+Mensch beurteilen kann (Lesereihenfolge, Sinn der Alternativtexte, Information nur über Farbe),
+bleibt zu prüfen, siehe [MATTERHORN.md](MATTERHORN.md).
 
 ## veraPDF installieren (einmalig, empfohlen)
 
@@ -186,3 +188,7 @@ Die EUPL ist in allen Amtssprachen der EU gleichermaßen gültig; die deutsche F
 <https://interoperable-europe.ec.europa.eu/collection/eupl/eupl-text-eupl-12> abrufbar.
 
 Die verwendeten Bibliotheken und deren Lizenzen sind in `THIRD-PARTY-LICENSES.md` aufgeführt.
+
+Mimi hilft beim Erstellen barrierefreier PDFs, ersetzt aber keine fachliche Prüfung. Ob ein Dokument
+die gesetzlichen Anforderungen erfüllt, liegt bei der Stelle, die es veröffentlicht. Keine Gewähr,
+siehe EUPL Art. 7 und 8.
